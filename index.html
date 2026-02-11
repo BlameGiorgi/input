@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Document</title>
+</head>
+<body>
+<form id="registrationForm">
+    <input type="text" id="name" placeholder="Enter your name">
+    <input type="number" id="age" placeholder="Enter your age">
+    <button type="submit">Register</button>
+</form>
+
+<div id="message"></div>
+
+<script>
+    const form = document.getElementById("registrationForm");
+    const nameInput = document.getElementById("name");
+    const ageInput = document.getElementById("age");
+    const message = document.getElementById("message");
+
+    form.addEventListener("submit", function(event) {
+        event.preventDefault();
+
+        const nameValue = nameInput.value.trim();
+        const ageValue = Number(ageInput.value);
+
+        if (nameValue !== "" && ageValue >= 12 && ageValue <= 80) {
+            message.textContent = "Successful registration";
+            message.style.color = "green";
+        } else {
+            message.textContent = "Failed registration";
+            message.style.color = "red";
+        }
+    });
+</script>
+</body>
+</html>
